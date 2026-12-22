@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 112" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".6" y2="1">
+      <stop stop-color="#aa6924"/><stop offset=".38" stop-color="#f0bc59"/>
+      <stop offset=".6" stop-color="#cd8b2b"/><stop offset="1" stop-color="#996326"/>
+    </linearGradient>
+    <path id="outline" d="M0 0C-12-16-49-18-49-29Q-45-40-40-40Q-40-46-34-44Q-30-52-24-49Q-18-55-12-53Q-8-57-2-55L0-41Q1-56 5-56Q9-58 13-53Q21-55 22-51Q30-53 31-46Q38-49 40-43Q47-42 50-33C53-24 18-20 0 0Z"/>
+    <clipPath id="fan"><use href="#outline"/></clipPath>
+    <g id="leaf" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#outline" fill="#f1bc58" fill-opacity=".13" stroke-width="1.45"/>
+      <g clip-path="url(#fan)" stroke-width=".79">
+        <path d="M0 1 Q-12.0 -20 -67.0 -60"/>
+        <path d="M0 1 Q-11.2 -20 -62.5 -60"/>
+        <path d="M0 1 Q-10.4 -20 -58.1 -60"/>
+        <path d="M0 1 Q-9.6 -20 -53.6 -60"/>
+        <path d="M0 1 Q-8.8 -20 -49.1 -60"/>
+        <path d="M0 1 Q-8.0 -20 -44.7 -60"/>
+        <path d="M0 1 Q-7.2 -20 -40.2 -60"/>
+        <path d="M0 1 Q-6.4 -20 -35.7 -60"/>
+        <path d="M0 1 Q-5.6 -20 -31.3 -60"/>
+        <path d="M0 1 Q-4.8 -20 -26.8 -60"/>
+        <path d="M0 1 Q-4.0 -20 -22.3 -60"/>
+        <path d="M0 1 Q-3.2 -20 -17.9 -60"/>
+        <path d="M0 1 Q-2.4 -20 -13.4 -60"/>
+        <path d="M0 1 Q-1.6 -20 -8.9 -60"/>
+        <path d="M0 1 Q-0.8 -20 -4.5 -60"/>
+        <path d="M0 1 Q0.0 -20 0.0 -60"/>
+        <path d="M0 1 Q0.8 -20 4.5 -60"/>
+        <path d="M0 1 Q1.6 -20 8.9 -60"/>
+        <path d="M0 1 Q2.4 -20 13.4 -60"/>
+        <path d="M0 1 Q3.2 -20 17.9 -60"/>
+        <path d="M0 1 Q4.0 -20 22.3 -60"/>
+        <path d="M0 1 Q4.8 -20 26.8 -60"/>
+        <path d="M0 1 Q5.6 -20 31.3 -60"/>
+        <path d="M0 1 Q6.4 -20 35.7 -60"/>
+        <path d="M0 1 Q7.2 -20 40.2 -60"/>
+        <path d="M0 1 Q8.0 -20 44.7 -60"/>
+        <path d="M0 1 Q8.8 -20 49.1 -60"/>
+        <path d="M0 1 Q9.6 -20 53.6 -60"/>
+        <path d="M0 1 Q10.4 -20 58.1 -60"/>
+        <path d="M0 1 Q11.2 -20 62.5 -60"/>
+        <path d="M0 1 Q12.0 -20 67.0 -60"/>
+      </g>
+    </g>
+  </defs>
+  <g stroke="#bd812d" stroke-linecap="round" stroke-width="1.35">
+    <path d="M99 106Q74 87 75 66M84 102Q98 85 114 76M91 101Q72 87 46 80"/>
+  </g>
+  <use href="#leaf" transform="translate(75 67) rotate(-17) scale(.98 1.03)"/>
+  <use href="#leaf" transform="translate(113 77) rotate(33) scale(.68 .74)"/>
+  <use href="#leaf" transform="translate(48 81) rotate(-60) scale(.48 .5)"/>
+  <g fill="url(#gold)">
+    <path d="M128 9q0 9 7 10-7 1-7 10-1-9-7-10 6-1 7-10M14 39q0 6 5 7-5 1-5 7-1-6-5-7 4-1 5-7M147 70q1 6 5 6-4 1-5 7 0-6-5-7 5-1 5-6"/>
+    <circle cx="115" cy="22" r="1.5"/><circle cx="144" cy="30" r="1.7"/><circle cx="23" cy="58" r="1.5"/>
+  </g>
+</svg>

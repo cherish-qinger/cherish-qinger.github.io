@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life | Caifeng Liu · 刘才凤</title>
+  <meta name="description" content="Caifeng Liu’s personal photo album.">
+  <meta property="og:title" content="Caifeng Liu · 刘才凤">
+  <meta property="og:description" content="A photo album by Caifeng Liu.">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="assets/journal/plane.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="album.css">
+  <script src="main.js" defer></script>
+  <script src="life-data.js" defer></script>
+  <script src="album.js" defer></script>
+</head>
+<body id="top" class="journal">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20l6-6m4-4 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/journal/plane.svg" width="48" height="40" alt="">Caifeng Liu</a>
+      <nav aria-label="Main">
+        <a href="index.html#about" data-zh="首页">Home</a>
+        <a href="#top" data-zh="生活" aria-current="page">Life</a>
+        <a href="index.html#research" data-zh="科研探索">Research</a>
+        <a href="index.html#education" data-zh="教育经历">Education</a>
+        <a href="index.html#honors" data-zh="荣誉奖项">Honors</a>
+      </nav>
+      <div class="tools">
+        <button class="theme" type="button" hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        <a class="language" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans" hidden>
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="EN">中文</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="studio">
+    <section class="album" aria-label="Photo album">
+      <div class="spread">
+        <div class="paper">
+          <div class="ribbon" aria-hidden="true"></div>
+          <div class="frontispiece">
+            <img src="assets/journal/ginkgo-ornament.svg" width="142" height="101" alt="">
+            <h1 id="album-title" data-zh="生活剪影">Life in Frames</h1>
+            <span class="subtitle" lang="en" data-zh="Life in Frames">生活剪影</span>
+            <div class="flourish" aria-hidden="true"><i></i></div>
+            <div class="signature">Caifeng Liu</div>
+          </div>
+          <div class="writing" hidden>
+            <p class="when"></p>
+            <h2 id="entry-title"></h2>
+            <div class="note"></div>
+          </div>
+        </div>
+        <a class="album-image" href="assets/journal/ginkgo.png" target="_blank" rel="noopener">
+          <img class="art" src="assets/journal/ginkgo.png" alt="A sunlit portrait above a path lined with golden ginkgo trees" width="1024" height="1536" fetchpriority="high">
+          <span class="magnify"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </a>
+      </div>
+      <div class="turn" hidden>
+        <button class="previous" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="上一页">Previous</span></button>
+        <span class="counter" aria-live="polite"></span>
+        <button class="next" type="button"><span data-zh="下一页">Next</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Caifeng Liu</span>
+    <a class="back-home" href="index.html"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="回到首页">Back home</span></a>
+  </footer>
+  <dialog class="lightbox" aria-label="Image viewer">
+    <button class="dismiss" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="canvas"><img alt=""></div>
+  </dialog>
+</body>
+</html>
