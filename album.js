@@ -7,7 +7,6 @@
     title: label(image.alt, "阳光下的人像，画面下方是铺满金黄银杏叶的小路")
   };
   const pages = [cover, ...(window.lifePages || []).filter(page => page.image || page.title || page.text)];
-  const front = album.querySelector(".frontispiece");
   const writing = album.querySelector(".writing");
   const turn = album.querySelector(".turn");
   const prev = turn.querySelector(".previous");
@@ -22,15 +21,16 @@
     current = number;
     const page = pages[current];
     const title = label(page.titleEn || page.title, page.title) || "";
-    front.hidden = current !== 0;
     writing.hidden = current === 0;
     writing.querySelector("h2").textContent = current ? title : "";
     writing.querySelector(".when").textContent = page.date || "";
     writing.querySelector(".note").textContent = label(page.textEn || page.text, page.text) || "";
     writing.scrollTop = 0;
-    image.alt = page.image ? title : cover.title;
-    image.src = imageLink.href = page.image || cover.image;
-    album.setAttribute("aria-labelledby", current ? "entry-title" : "album-title");
+    imageLink.hidden = !page.image;
+    if (page.image) {
+      image.alt = title;
+      image.src = imageLink.href = page.image;
+    }
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     turn.querySelector(".counter").textContent = (current + 1) + " / " + pages.length;

@@ -8,12 +8,12 @@
   <meta property="og:title" content="Caifeng Liu · 刘才凤">
   <meta property="og:description" content="A photo album by Caifeng Liu.">
   <meta property="og:type" content="profile">
-  <link rel="icon" href="assets/journal/plane.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="album.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=academic">
+  <link rel="stylesheet" href="album.css?v=academic">
   <script src="main.js" defer></script>
   <script src="life-data.js" defer></script>
-  <script src="album.js" defer></script>
+  <script src="album.js?v=academic" defer></script>
 </head>
 <body id="top" class="journal">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -21,15 +21,15 @@
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20l6-6m4-4 6-6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
-    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="index.html"><img src="assets/journal/plane.svg" width="48" height="40" alt="">Caifeng Liu</a>
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Caifeng Liu</a>
       <nav aria-label="Main">
-        <a href="index.html#about" data-zh="首页">Home</a>
-        <a href="index.html#research" data-zh="科研探索">Research</a>
+        <a href="index.html#about" data-zh="关于我">About</a>
+        <a href="index.html#research" data-zh="科研工作">Research</a>
         <a href="index.html#education" data-zh="教育经历">Education</a>
         <a href="index.html#honors" data-zh="荣誉奖项">Honors</a>
         <a href="#top" data-zh="生活" aria-current="page">Life</a>
@@ -42,27 +42,18 @@
       </div>
     </div>
   </header>
-  <main class="studio">
+  <main class="wrap">
     <section class="album" aria-label="Photo album">
+      <h1 id="album-title" class="frontispiece" data-zh="生活剪影">Life in Frames</h1>
       <div class="spread">
-        <div class="paper">
-          <div class="ribbon" aria-hidden="true"></div>
-          <div class="frontispiece">
-            <img src="assets/journal/ginkgo-ornament.svg" width="142" height="101" alt="">
-            <h1 id="album-title" data-zh="生活剪影">Life in Frames</h1>
-            <span class="subtitle" lang="en" data-zh="Life in Frames">生活剪影</span>
-            <div class="flourish" aria-hidden="true"><i></i></div>
-            <div class="signature">Caifeng Liu</div>
-          </div>
-          <div class="writing" hidden>
-            <p class="when"></p>
-            <h2 id="entry-title"></h2>
-            <div class="note"></div>
-          </div>
+        <div class="writing" hidden>
+          <p class="when"></p>
+          <h2 id="entry-title"></h2>
+          <div class="note"></div>
         </div>
         <a class="album-image" href="assets/journal/ginkgo.png" target="_blank" rel="noopener">
           <img class="art" src="assets/journal/ginkgo.png" alt="A sunlit portrait above a path lined with golden ginkgo trees" width="1024" height="1536" fetchpriority="high">
-          <span class="magnify"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
         </a>
       </div>
       <div class="turn" hidden>
