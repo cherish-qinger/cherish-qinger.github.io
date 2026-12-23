@@ -1,0 +1,83 @@
+.essay { max-width: 760px; margin-inline: auto; padding-block: 45px 60px; }
+.trail, .related, .trail a, .related a, .chart-top, .sampling label, .track-name, .references {
+  display: flex; align-items: center; gap: 9px; font-size: 1rem;
+}
+.trail { color: var(--muted); gap: 18px; margin-bottom: 23px; font-weight: 550; }
+.trail a { border-right: 1px solid var(--rule); padding-right: 18px; }
+.trail svg { transform: rotate(180deg); }
+.essay h1 { font-size: clamp(2.2rem,4vw,3.24rem); line-height: 1.18; text-wrap: balance; letter-spacing: -.035em; }
+html:lang(zh) .essay h1 { font-size: clamp(1.8rem,3.2vw,2.55rem); font-weight: 650; letter-spacing: 0; }
+.essay h2 { display: block; font-size: 1.85rem; line-height: 1.38; margin: 43px 0 14px; }
+.essay p { margin-top: 15px; font-size: 1.18rem; line-height: 1.7; }
+html:lang(zh) .essay p { line-height: 1.96; font-size: 1.06rem; }
+.essay .lede { color: var(--link); border-left: 3px solid #e8793c; padding-left: 18px; margin: 27px 0 21px; }
+.essay figure { margin: 26px 0; }
+.scene-pair, .route-strip { display: flex; gap: 5px; overflow: hidden; border-radius: 8px; }
+.scene-pair img, .route-strip img { width: 0; flex: 1; object-fit: cover; height: auto; }
+.scene-pair img { aspect-ratio: 1.65; }
+.route-strip img { aspect-ratio: 4/3; }
+.essay figcaption { flex-wrap: nowrap; margin-top: 12px; gap: 16px; }
+.essay figcaption a { flex: none; }
+.experiment { padding: 26px; border: 1px solid var(--rule); border-radius: 10px; }
+.experiment figcaption { border-top: 1px solid var(--rule); padding-top: 15px; margin-top: 20px; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.steps button { text-align: center; font-size: .95rem; color: var(--muted); }
+.steps img { width: 100%; height: auto; margin-bottom: 11px; border-radius: 5px; }
+.steps strong { display: block; font-size: 1rem; font-weight: 600; }
+.steps [aria-pressed=true] img { outline: 3px solid #ea813c; outline-offset: 2px; }
+.steps [aria-pressed=true] strong, .steps button:hover strong { color: var(--warm); }
+.essay .experiment .step-readout { font-size: 1rem; margin-top: 20px; padding: 12px 16px; background: var(--panel); border-radius: 4px; line-height: 1.6; }
+.chart-top, .sampling label, .track-name { justify-content: space-between; flex-wrap: wrap; }
+.chart-top label { color: var(--muted); font-size: .92rem; }
+select { margin-left: 9px; font: inherit; color: var(--link); padding: 6px; background: var(--page); border-radius: 4px; border: 1px solid var(--rule); }
+#rates { margin-top: 22px; }
+#rates > div { margin-top: 15px; display: grid; grid-template-columns: 85px 1fr 54px; align-items: center; gap: 14px; font-size: 1.04rem; }
+#rates b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+#rates i { height: 13px; background: var(--panel); }
+#rates i::before { display: block; content: ""; height: 100%; width: var(--rate); background: #90a9bd; }
+#rates > :first-child i::before { background: var(--link); }
+#door { width: 100%; accent-color: var(--warm); margin: 6px 0 0; height: 34px; cursor: pointer; }
+output { color: var(--warm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.track-name { margin: 19px 0 10px; color: var(--body); }
+.track-name strong { font-size: .9rem; }
+.film { display: grid; grid-template-columns: repeat(28,1fr); gap: clamp(2px,.5vw,5px); }
+.film i { height: 32px; border-radius: 2px; background: var(--rule); }
+.film .kept { background: var(--link); }
+.film .door { outline: 2px solid #ef7622; outline-offset: 1px; }
+.scheme img { width: 100%; height: auto; }
+.references { flex-wrap: wrap; gap: 12px 20px; padding: 19px 0; margin-top: 18px; }
+.related { justify-content: space-between; margin-top: 42px; border-top: 1px solid var(--rule); padding-top: 21px; }
+.essay a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.source-links { display: flex; gap: 22px; font-size: 1rem; margin-top: 18px; }
+.figure-index { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+.figure-index figure { margin: 0; }
+.figure-index figcaption { font-size: .92rem; gap: 6px; }
+.paper-image {
+  display: block; position: relative; background: white; border: 1px solid var(--rule);
+  border-radius: 6px; overflow: hidden; aspect-ratio: 1.65; cursor: zoom-in;
+}
+.paper-image img { width: 100%; height: 100%; object-fit: contain; }
+.paper-image:hover .expand { background: var(--ink); color: var(--page); }
+@media (max-width: 660px) {
+  .figure-index { grid-template-columns: 1fr; }
+  .essay { padding-block: 25px 38px; }
+  .essay .trail { margin-bottom: 20px; gap: 10px; font-size: .91rem; }
+  .trail a, .related a { font-size: .9rem; gap: 5px; }
+  .trail a { padding-right: 12px; }
+  .essay h2, html:lang(zh) .essay h2 { font-size: 1.4rem; margin-top: 31px; }
+  html:lang(zh) .essay p { font-size: 1rem; line-height: 1.85; }
+  .essay p { font-size: 1.09rem; }
+  .essay .lede { margin: 20px 0; padding-left: 12px; }
+  .experiment { padding: 15px 12px; }
+  .steps { gap: 7px; }
+  .steps button, .steps strong { font-size: .82rem; }
+  .steps button { align-self: start; }
+  .steps [aria-pressed=true] img { outline-width: 2px; outline-offset: 1px; }
+  .steps img { margin-bottom: 7px; }
+  .essay .experiment .step-readout { padding: 10px; font-size: .93rem; }
+  #rates > div { gap: 6px; font-size: .94rem; grid-template-columns: 69px 1fr 45px; }
+  .film .door { outline-offset: 0; }
+  .route-strip, .scene-pair { gap: 2px; }
+  .chart-top, .track-name, .sampling label { font-size: .94rem; }
+}
+@media print { .essay { padding: 0; } .trail, .related { display: none; } .experiment { break-inside: avoid; } }

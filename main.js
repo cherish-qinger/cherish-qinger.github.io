@@ -2,16 +2,17 @@ const chinese = new URLSearchParams(location.search).get("lang") !== "en";
 const label = (en, zh) => chinese ? zh : en;
 const language = document.querySelector(".language");
 const journal = document.body.classList.contains("journal");
+const post = document.body.classList.contains("post");
 if (chinese) {
   document.documentElement.lang = "zh-Hans";
-  document.title = journal ? "生活 · 刘才凤" : "刘才凤 · Caifeng Liu";
+  document.title = post ? document.querySelector("h1").dataset.zh + " · 刘才凤" : journal ? "生活 · 刘才凤" : "刘才凤 · Caifeng Liu";
   document.querySelector("nav").ariaLabel = "主导航";
   for (const element of document.querySelectorAll("[data-zh]")) {
     element.textContent = element.dataset.zh;
   }
   language.lang = language.hreflang = "en";
 } else {
-  for (const link of document.querySelectorAll('a[href^="life.html"], a[href^="index.html"]')) {
+  for (const link of document.querySelectorAll('a[href^="life.html"], a[href^="index.html"], a[href^="focusnav.html"], a[href^="dash-vln.html"]')) {
     link.search = "?lang=en";
   }
 }
@@ -35,7 +36,7 @@ theme.onclick = () => {
 const nav = [...document.querySelectorAll('nav a[href^="#"]')];
 const sections = nav.map(link => document.querySelector(link.hash));
 function updateSection() {
-  if (journal) {
+  if (journal || post) {
     language.href = label("?lang=zh", "?lang=en") + location.hash;
     return;
   }
@@ -62,7 +63,7 @@ window.addEventListener("hashchange", updateSection);
 window.addEventListener("load", updateSection);
 updateSection();
 
-if (!journal) setupResearch();
+if (!journal && !post) setupResearch();
 function setupResearch() {
   // The thumbnail and enlarged view share the same slide and caption.
   const viewer = document.querySelector("dialog");
@@ -90,6 +91,7 @@ function setupResearch() {
   }
 
   for (const gallery of document.querySelectorAll(".gallery")) {
+    if (!gallery.querySelector("template")) continue;
     const link = gallery.querySelector("a");
     const caption = gallery.querySelector("figcaption span");
     const first = link.querySelector("img");

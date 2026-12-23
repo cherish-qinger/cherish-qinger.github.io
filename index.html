@@ -9,8 +9,8 @@
   <meta property="og:description" content="Vision-and-language navigation and embodied AI at the National University of Defense Technology.">
   <meta property="og:type" content="profile">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=academic">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=notes">
+  <script src="main.js?v=notes" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,10 +30,11 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="assets/mark.svg" width="33" height="33" alt="">Caifeng Liu</a>
       <nav aria-label="Main">
-        <a href="#about" data-zh="关于我" aria-current="location">About</a>
-        <a href="#research" data-zh="科研工作">Research</a>
-        <a href="#education" data-zh="教育经历">Education</a>
-        <a href="#honors" data-zh="荣誉奖项">Honors</a>
+        <a href="#about" data-zh="首页" aria-current="location">Home</a>
+        <a href="#notes" data-zh="研究笔记" data-compact="笔记">Notes</a>
+        <a href="#research" data-zh="论文与项目" data-compact="科研">Research</a>
+        <a href="#education" data-zh="教育经历" data-compact="教育">Education</a>
+        <a href="#honors" data-zh="荣誉奖项" data-compact="荣誉">Honors</a>
         <a href="life.html" data-zh="生活">Life</a>
       </nav>
       <div class="tools">
@@ -44,56 +45,87 @@
       </div>
     </div>
   </header>
-  <main class="wrap">
-    <section class="intro" id="about" aria-labelledby="name">
-      <div class="identity">
-        <h1 id="name"><span lang="en">Caifeng Liu</span> <span lang="zh-Hans">刘才凤</span></h1>
-        <p class="affiliation">
-          <span data-zh="国防科技大学计算机学院 · 直博研究生">Ph.D. student, College of Computer Science and Technology</span>
-          <span data-zh="计算机科学与技术专业 · 中国长沙">National University of Defense Technology, Changsha, China</span>
-        </p>
-      </div>
+  <main class="wrap homepage" id="about">
+    <aside class="profile" aria-labelledby="name">
       <div class="portrait">
         <span class="portrait-frame">
           <img src="assets/caifeng-seaside.jpg" alt="Caifeng Liu" width="1206" height="2170" fetchpriority="high">
         </span>
       </div>
-      <div class="bio">
-        <p><span data-zh="我研究">I work on </span><strong data-zh="视觉语言导航">vision-and-language navigation</strong><span data-zh="，希望机器人能在陌生环境中听懂并执行“走过书架，在白色花瓶处右转”这样的指令。为此，我关注两个问题：机器人此刻该看哪里，又该记住沿途的哪些画面？">. How can a robot follow directions like “walk past the bookshelf and turn right at the white vase” in an unfamiliar building? I study where it should look and which past views it should remember.</span></p>
-        <p data-zh="我也在探索如何用世界模型预测动作带来的视觉变化，并在宇树 Go2 机器人上验证导航策略。我的导师是彭元喜教授，协助指导教师是唐贵建老师。">I also explore world models for embodied agents and test navigation policies on a Unitree Go2 robot. My advisor is Prof. Yuanxi Peng, and my co-advisor is Guijian Tang.</p>
-        <div class="links contact">
-          <a href="mailto:liucaifeng24@nudt.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>liucaifeng24@nudt.edu.cn</a>
-          <a href="https://openreview.net/profile?id=~Caifeng_Liu4"><svg aria-hidden="true"><use href="#book"/></svg>OpenReview</a>
-          <a href="files/cv.pdf" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg><span data-zh="英文简历">CV</span></a>
-        </div>
+      <div class="identity">
+        <h1 id="name"><span lang="zh-Hans">刘才凤</span><span lang="en">Caifeng Liu</span></h1>
+        <p class="affiliation">
+          <span data-zh="国防科技大学计算机学院">College of Computer Science and Technology, NUDT</span>
+          <span data-zh="直博研究生 · 中国长沙">Ph.D. student · Changsha, China</span>
+        </p>
+      </div>
+      <div class="links contact">
+        <a href="mailto:liucaifeng24@nudt.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>liucaifeng24@nudt.edu.cn</a>
+        <a href="https://openreview.net/profile?id=~Caifeng_Liu4"><svg aria-hidden="true"><use href="#book"/></svg>OpenReview</a>
+        <a href="files/cv.pdf" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg><span data-zh="英文简历">CV</span></a>
+      </div>
+    </aside>
+    <div class="feed">
+    <div class="bio">
+      <h2 data-zh="机器人该看哪里，又该记住什么？">Where should a robot look, and what should it remember?</h2>
+      <p><span data-zh="我研究">I study </span><strong data-zh="视觉语言导航">vision-and-language navigation</strong><span data-zh="。“经过书架，在白色花瓶处右转。”对第一次来这里的机器人来说，什么时候该转弯？如果花瓶已经离开视野，它还能找回刚才的线索吗？">. “Pass the bookshelf and turn right at the white vase.” When should a robot in an unfamiliar building turn? Can it recall the vase once it slips out of view?</span></p>
+      <p data-zh="我用世界模型研究动作如何改变眼前的画面，也探索怎样从一段长视频中选出对下一步有用的几帧。我们在宇树 Go2 上测试了 FocusNav。我的导师是彭元喜教授，协助指导教师是唐贵建老师。">I use world models to study how actions change a robot’s view and explore how to select past frames that help it decide what to do next. We tested FocusNav on a Unitree Go2. I work with Prof. Yuanxi Peng and Guijian Tang at the National University of Defense Technology.</p>
+    </div>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-zh="研究笔记">Research notes</h2>
+      <div class="stories">
+        <a href="focusnav.html" class="story">
+          <div class="teaser">
+            <img src="assets/go2-bookshelf.jpg" alt="" width="442" height="294">
+          </div>
+          <div class="byline">FocusNav <span data-zh="真机实验">Robot experiments</span></div>
+          <h3><span data-zh="从书架到沙发，机器人的 55 步">From bookshelf to sofa in 55 steps</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-zh="跟着五张注意力图走一遍，再对比 Go2 在办公室、走廊和休息室里的 120 次测试。">Follow one run through five attention maps, then explore 120 trials across three indoor settings.</p>
+        </a>
+        <a href="dash-vln.html" class="story">
+          <div class="teaser sequence" aria-hidden="true">
+            <img src="assets/research/route-11.jpg" width="640" height="480" alt="">
+            <img src="assets/research/route-13.jpg" width="640" height="480" alt="">
+            <img src="assets/research/route-14.jpg" width="640" height="480" alt="">
+          </div>
+          <div class="byline">DASH-VLN <span data-zh="视觉记忆">Visual memory</span></div>
+          <h3><span data-zh="只能回看 7 帧，该留下哪几帧？">Which seven frames would you keep?</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-zh="门口只在镜头里闪过一瞬。移动时间轴上的门口，看看等间隔采样会漏掉什么。">A doorway slips past the camera. Move it along a timeline to see what uniform sampling can miss.</p>
+        </a>
       </div>
     </section>
 
     <section id="research" aria-labelledby="publications">
-      <h2 id="publications" data-zh="科研工作">Selected research</h2>
+      <h2 id="publications" data-zh="论文与项目">Publications &amp; projects</h2>
       <article class="work" id="focusnav">
         <div class="work-text">
           <div class="venue">NeurIPS 2026 <span data-zh="海报展示">Poster</span></div>
           <h3 lang="en">FocusNav: Learning Task-directed Perception via Action-Aware Future Reconstruction in Vision-and-Language Navigation</h3>
           <p class="authors" lang="en"><strong>Caifeng Liu</strong>, Xueqiong Li, Chenghao Shi, Weida Chen, Yuhao Wang, Quan Zhang, Yuanxi Peng, Guijian Tang<sup title="Corresponding author">*</sup>, Shaowu Yang</p>
-          <p data-zh="FocusNav 在训练时学习预测下一步画面中的地标和可通行区域。部署时无需重建画面，约 2.04 亿参数的模型在 RTX 4090 上单步推理耗时 20.5 毫秒。导航成功率在 R2R-CE 未见环境验证集上为 57.6%，在宇树 Go2 的 120 次真机测试中为 52.5%。">FocusNav learns to predict how landmarks and walkable areas will look after each action. At deployment, the 204M-parameter policy skips reconstruction and runs in 20.5 ms per step on an RTX 4090. It succeeded in 57.6% of unseen R2R-CE validation episodes and 52.5% of 120 trials on a Unitree Go2.</p>
+          <p data-zh="在训练时，让模型预测动作之后地标和可通行区域会怎样变化。部署时只保留导航策略。在 R2R-CE 未见环境验证集上，成功率为 57.6%，在 RTX 4090 上单步推理耗时 20.5 毫秒。">During training, the agent predicts how landmarks and walkable areas will change after each action. The deployed policy reaches 57.6% success on R2R-CE Val-Unseen with 20.5 ms inference per step on an RTX 4090.</p>
           <div class="links resources">
+            <a href="focusnav.html"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="实验解读">Experiments</span></a>
+            <a href="focusnav.html#figures"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="图集">Figures</span></a>
             <a href="files/focusnav.pdf"><svg aria-hidden="true"><use href="#document"/></svg><span data-zh="论文">Paper</span></a>
-            <a href="files/focusnav-poster.jpg"><svg aria-hidden="true"><use href="#poster"/></svg><span data-zh="海报">Poster</span></a>
+            <a href="files/focusnav-poster.pdf" type="application/pdf"><svg aria-hidden="true"><use href="#poster"/></svg><span data-zh="海报 PDF">Poster PDF</span></a>
             <a href="https://openreview.net/forum?id=o6XALDEi9V"><svg aria-hidden="true"><use href="#book"/></svg>OpenReview</a>
             <button class="bib-toggle" aria-expanded="false" aria-controls="focus-cite" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
           </div>
           <p class="author-note" data-zh="* 通讯作者">* Corresponding author</p>
         </div>
         <figure class="gallery">
-          <a class="preview" href="assets/go2-bookshelf.jpg">
-            <img width="442" height="294" src="assets/go2-bookshelf.jpg" alt="The Go2 robot passes the bookshelf on its right and approaches a white vase." data-zh-alt="Go2 经过右侧书架，靠近白色花瓶。">
+          <a class="preview" href="assets/focusnav.jpg">
+            <img class="diagram" width="2000" height="1226" src="assets/focusnav.jpg" alt="Planning and direct action prediction" data-zh-alt="分层规划与直接动作预测">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </a>
-          <figcaption aria-live="polite"><span data-zh="经过书架，在白色花瓶处右转。">Pass the bookshelf and turn right at the white vase.</span></figcaption>
+          <figcaption aria-live="polite"><span data-zh="图 1 · 分层规划与直接动作预测">Fig. 1 · Planning and direct action prediction</span></figcaption>
           <template>
-            <img src="assets/go2-sofa.jpg" alt="Go2 reaches the blue sofa and stops to its left." data-zh-alt="Go2 到达蓝色沙发，并在它的左侧停下。" data-caption="Enter the room and stop to the left of the blue sofa." data-zh="进入房间，在蓝色沙发左侧停下。">
-            <img class="diagram" src="assets/focusnav.jpg" alt="The path from a bedroom to the hallway. Orange highlights the areas relevant to each action." data-zh-alt="从卧室走到走廊的路线。橙色标出了与当前动作相关的区域。" data-caption="In simulation, the orange regions guide each turn." data-zh="仿真示例，橙色标出与指令相关的区域。">
+            <img class="diagram" src="assets/research/architecture.png" width="1800" height="925" alt="FocusNav architecture" data-zh-alt="FocusNav 模型结构" data-caption="Fig. 2 · FocusNav architecture" data-zh="图 2 · FocusNav 模型结构">
+            <img class="diagram" src="assets/research/attention.png" width="1800" height="894" alt="Attention in simulation" data-zh-alt="仿真中的注意力对比" data-caption="Fig. 3 · Attention in simulation" data-zh="图 3 · 仿真中的注意力对比">
+            <img class="diagram" src="assets/research/robot.png" width="1800" height="867" alt="Go2 observations and actions" data-zh-alt="Go2 真机导航与动作" data-caption="Fig. 4 · Go2 observations and actions" data-zh="图 4 · Go2 真机导航与动作">
+            <img class="diagram" src="assets/research/latency.png" width="1800" height="802" alt="Latency and success rate" data-zh-alt="单步延迟与成功率" data-caption="Fig. 5 · Latency and success rate" data-zh="图 5 · 单步延迟与成功率">
+            <img class="diagram" src="assets/research/examples.png" width="1800" height="1290" alt="Three real-world navigation runs" data-zh-alt="三种室内场景的实测轨迹" data-caption="Fig. 6 · Three real-world navigation runs" data-zh="图 6 · 三种室内场景的实测轨迹">
           </template>
         </figure>
         <div class="citation" id="focus-cite" hidden>
@@ -119,18 +151,35 @@
           <h3 lang="en">DASH-VLN: Decision-Aligned History Selection for Vision-and-Language Navigation</h3>
           <p data-zh="在长距离导航中，等间隔采样可能恰好漏掉指令提到的门口。DASH-VLN 训练一个轻量选择器，挑出对下一步决策最有用的 7 帧历史画面。导航模型按时间顺序读取这 7 帧和当前画面，无需增加图像输入数量。">On a long route, sampling video at regular intervals can skip the doorway mentioned in an instruction. DASH-VLN learns to pick the seven past views most useful for the next decision. The navigation model sees those views in order, along with the current frame, for the same eight-image budget.</p>
           <div class="links resources">
+            <a href="dash-vln.html"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="选帧演示">Sampling demo</span></a>
             <a href="assets/dash-overview.png"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="方法全图">Method overview</span></a>
           </div>
         </div>
         <figure class="gallery">
           <a class="preview" href="assets/dash-overview.png">
-            <img class="diagram" width="1663" height="946" loading="lazy" src="assets/dash-overview.png" alt="DASH-VLN training and inference. A history selector learns which views best support the next action." data-zh-alt="DASH-VLN 的训练和推理流程。历史帧选择器学习挑选最有助于下一步决策的画面。">
+            <img class="diagram" width="1663" height="946" src="assets/dash-overview.png" alt="DASH-VLN training and inference. A history selector learns which views best support the next action." data-zh-alt="DASH-VLN 的训练和推理流程。历史帧选择器学习挑选最有助于下一步决策的画面。">
             <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </a>
           <figcaption aria-live="polite"><span data-zh="训练历史帧选择器，固定导航模型。">Train the selector while keeping the navigation model frozen.</span></figcaption>
           <template>
             <img class="diagram" src="assets/dash-vln.jpg" alt="At inference, the selector sends seven previous frames and the current view to the navigation model." data-zh-alt="推理时，选择器提供 7 帧历史画面，与当前帧一起输入导航模型。" data-caption="Seven past views and the current frame guide the next action." data-zh="根据 7 帧历史画面和当前帧预测下一步动作。">
           </template>
+        </figure>
+      </article>
+
+      <article class="work" id="embodiedcity">
+        <div class="work-text">
+          <div class="venue">EmbodiedCity <span data-zh="团队项目 · 2025">Team project · 2025</span></div>
+          <h3 data-zh="城市仿真中的无人机导航与视频问答">Urban drone navigation and video question answering</h3>
+          <p data-zh="在 30 个测试场景里，我们让无人机根据自然语言描述寻找目的地。街道两边的建筑常常很相似。除了当前视野，沿途读到的招牌和经过路口的顺序也能帮助辨认位置。">Our team evaluated drone navigation across 30 simulated urban scenarios. Similar façades make it difficult to identify a destination from one view. Storefront text and the order of intersections offer additional clues.</p>
+          <details>
+            <summary data-zh="导航与问答如何相互补充？">How do navigation and video QA differ?</summary>
+            <p data-zh="导航时，智能体每一步都要根据刚看到的场景决定下一步往哪飞。视频问答则给出一段已经飞完的路线，考察模型能否回忆沿途细节、推断空间关系。比赛中的视频问答涵盖 16 类选择题，我们比较了多种视频语言模型在这些问题上的表现。">In navigation the agent chooses each move from the latest observation. In video QA it reviews a completed flight, recalls details and reasons about spatial relationships. We compared video-language models on 16 types of multiple-choice questions.</p>
+          </details>
+        </div>
+        <figure class="gallery city-route">
+          <img src="assets/research/city.svg" width="360" height="206" alt="">
+          <figcaption data-zh="城市导航任务示意图">Illustrative urban navigation task</figcaption>
         </figure>
       </article>
     </section>
@@ -156,7 +205,7 @@
         <div>
           <dt data-zh="中国研究生电子设计竞赛">China Graduate Electronics Design Contest</dt>
           <dd class="date">2025</dd>
-          <dd data-zh="全国总决赛团队一等奖、城市具身智能赛题专项一等奖。团队在 EmbodiedCity 仿真环境中研究无人机视觉语言导航与视频问答。">First Prize in the national team finals and First Prize in the Urban Embodied Intelligence challenge. Our team worked on drone navigation and video question answering in the EmbodiedCity simulator.</dd>
+          <dd data-zh="全国总决赛团队一等奖、城市具身智能赛题专项一等奖。">First Prize in the national team finals and First Prize in the Urban Embodied Intelligence challenge.</dd>
         </div>
         <div>
           <dt data-zh="中国大学生计算机设计大赛">Chinese Collegiate Computing Competition</dt>
@@ -175,9 +224,10 @@
         </div>
       </dl>
     </section>
+    </div>
   </main>
   <footer class="wrap">
-    <span data-zh="刘才凤 · 2026 年 12 月更新">Caifeng Liu · Updated December 2026</span>
+    <span>© Caifeng Liu</span>
     <a href="#top"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
   <dialog aria-labelledby="full-caption">

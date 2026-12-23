@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From bookshelf to sofa in 55 steps | Caifeng Liu</title>
+  <meta name="description" content="Follow a Unitree Go2 through one navigation episode and compare results across 120 real-world trials.">
+  <meta property="og:title" content="From bookshelf to sofa in 55 steps · Caifeng Liu">
+  <meta property="og:description" content="Follow a Unitree Go2 through one navigation episode and compare results across 120 real-world trials.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=notes">
+  <link rel="stylesheet" href="notes.css?v=1">
+  <script src="main.js?v=notes" defer></script>
+
+  <script src="notes.js?v=1" defer></script>
+</head>
+<body id="top" class="post">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20l6-6m4-4 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Caifeng Liu</a>
+      <nav aria-label="Main">
+        <a href="index.html#about" data-zh="首页">Home</a>
+        <a href="index.html#notes" data-zh="研究笔记" data-compact="笔记" aria-current="page">Notes</a>
+        <a href="index.html#research" data-zh="论文与项目" data-compact="科研">Research</a>
+        <a href="index.html#education" data-zh="教育经历" data-compact="教育">Education</a>
+        <a href="index.html#honors" data-zh="荣誉奖项" data-compact="荣誉">Honors</a>
+        <a href="life.html" data-zh="生活">Life</a>
+      </nav>
+      <div class="tools">
+        <button class="theme" type="button" hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        <a class="language" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans" hidden>
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="EN">中文</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="essay">
+      <div class="trail">
+        <a href="index.html#notes"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="研究笔记">Research notes</span></a>
+        <span>FocusNav · NeurIPS 2026</span>
+      </div>
+      <h1 data-zh="从书架到沙发，机器人的 55 步">From bookshelf to sofa in 55 steps</h1>
+      <div class="source-links"><a href="files/focusnav.pdf" data-zh="论文 PDF">Paper PDF</a><a href="files/focusnav-poster.pdf" data-zh="海报 PDF">Poster PDF</a><a href="#figures" data-zh="论文图集">Figures</a></div>
+      <p class="lede" data-zh="“沿着书架往前走，在白色花瓶处右转，进屋后停在蓝色沙发左侧。”">“Go straight past the bookshelf, turn right at the white vase and enter the room, then stop to the left of the blue sofa.”</p>
+      <p data-zh="走这条路线，最有意思的是最后几步。第 38 步，蓝色沙发已经在视野里了。直到第 55 步，机器人选择的动作才是停止。为什么中间还要走这么久？">The most interesting part of this route is the end. At step 38, the blue sofa is already visible. Go2 waits until step 55 to stop. What is it doing in between?</p>
+      <figure>
+        <div class="scene-pair">
+          <img src="assets/go2-bookshelf.jpg" width="442" height="294" alt="Unitree Go2" data-zh-alt="Go2 从书架旁经过">
+          <img src="assets/go2-sofa.jpg" width="603" height="339" alt="Go2 at the blue sofa" data-zh-alt="Go2 停在蓝色沙发旁">
+        </div>
+        <figcaption data-zh="同一次真机实验中的两个位置。书架是途中地标，蓝色沙发是终点参照物。">Two views of the same run. The shelf is a landmark along the way, while the sofa anchors the destination.</figcaption>
+      </figure>
+      <h2 data-zh="看到沙发，离终点还有多远？">How far is it from seeing the sofa to arriving?</h2>
+      <p data-zh="指令给的是相对位置。要停在“左侧”，机器人还得判断自己和沙发的距离，找到一段能走的地面。点选下面五个时刻，看看模型的注意力和动作怎样一起变化。">The instruction specifies a relative position. To stop on the left, the robot needs to judge the distance to the sofa and find a clear path. Select a frame to compare the model’s attention with the action it took.</p>
+      <figure class="experiment">
+        <div class="steps">
+            <button type="button" aria-pressed="true" data-info="The bookshelf is on the right. There is still a clear stretch of floor ahead." data-info-zh="书架在右侧。此时镜头前方还有很长一段可以直行的地面。">
+              <img src="assets/research/step-3.jpg" alt="" width="188" height="188">
+              <span data-zh="第 3 步">Step 3</span><strong data-zh="前进">Forward</strong>
+            </button>
+            <button type="button" aria-pressed="false" data-info="At the turn, the strongest response has shifted from the path underfoot toward the scene ahead. Compare this view with step 3." data-info-zh="到了指令中的转弯处。对比第 3 步，画面里的高响应区域已从脚下的通道移向前方。">
+              <img src="assets/research/step-29.jpg" alt="" width="188" height="188">
+              <span data-zh="第 29 步">Step 29</span><strong data-zh="右转">Turn right</strong>
+            </button>
+            <button type="button" aria-pressed="false" data-info="After the turn, the blue sofa comes into view. The instruction still calls for a stop on its left." data-info-zh="右转后，蓝色沙发进入视野。看到了目标，还得走到它的左侧。">
+              <img src="assets/research/step-38.jpg" alt="" width="188" height="188">
+              <span data-zh="第 38 步">Step 38</span><strong data-zh="前进">Forward</strong>
+            </button>
+            <button type="button" aria-pressed="false" data-info="The sofa is closer, but the policy still moves forward. Compare this frame with the last one." data-info-zh="离沙发更近了，策略仍选择前进。把这一帧和最后一帧并排看，能分清“看见”和“到达”的差别。">
+              <img src="assets/research/step-47.jpg" alt="" width="188" height="188">
+              <span data-zh="第 47 步">Step 47</span><strong data-zh="前进">Forward</strong>
+            </button>
+            <button type="button" aria-pressed="false" data-info="Go2 stops next to the sofa. The policy has to decide when to stop just as it has to decide when to turn." data-info-zh="机器人停在沙发旁。停止也是策略需要预测的动作，时机和转弯一样重要。">
+              <img src="assets/research/step-55.jpg" alt="" width="188" height="188">
+              <span data-zh="第 55 步">Step 55</span><strong data-zh="停止">Stop</strong>
+            </button>
+        </div>
+        <p class="step-readout" aria-live="polite" data-zh="书架在右侧。此时镜头前方还有很长一段可以直行的地面。">The bookshelf is on the right. There is still a clear stretch of floor ahead.</p>
+        <figcaption><span data-zh="暖色表示较高的注意力响应。热图可以辅助观察，无法单独解释决策原因。">Warmer colors show stronger attention. These maps alone cannot establish why an action was chosen.</span><a href="files/focusnav.pdf#page=9" data-zh="图 4">Fig. 4</a></figcaption>
+      </figure>
+      <h2 data-zh="训练时，试着预见下一眼">Predicting the next view during training</h2>
+      <p data-zh="前进一步，近处的物体会放大。向右转，原来正对着的东西就会往画面左边移。FocusNav 在训练时多做一道题：给定接下来要执行的动作，预测下一帧里地标和可通行区域会变成什么样。">Move forward and nearby objects grow larger. Turn right and what was straight ahead shifts left. During training, FocusNav gets an extra task. Given an action, predict how landmarks and walkable regions will look in the next observation.</p>
+      <p data-zh="我们还把模型预期的视觉变化和实际观察到的变化配对，让模型学会动作和结果之间的关系。部署时可以去掉图像重建分支，机器人直接预测动作。">We pair the visual change anticipated for an action with the change that actually followed it. This trains the model to connect intent to effect. At deployment we drop the reconstruction branch and predict actions directly.</p>
+      <p data-zh="可通行区域有多重要？在 R2R-CE 的未见环境验证集上，完整模型的成功率是 57.6%。训练时去掉指令相关物体的区域监督，成功率降到 49.3%。去掉可通行区域的监督，则降到 44.6%。在这组实验里，学会看路和识别目标同样值得关注。">How much do walkable areas matter? On R2R-CE Val-Unseen, the full model succeeded 57.6% of the time. Removing supervision for instruction-related objects reduced this to 49.3%. Removing supervision for traversable regions reduced it to 44.6%. This gives us a reason to pay close attention to the path itself.</p>
+      <h2 data-zh="换一间屋子，结果会怎样？">What changes from room to room?</h2>
+      <p data-zh="我们在办公室、走廊和休息室里分别设置了简单和复杂任务，每组 20 次。三种方法在同一台 Go2 上执行相同的 120 个任务。只有停在目标 1 米以内才算成功。">We tested three policies on the same Go2, with 20 simple and 20 complex tasks in each of three environments. Each policy ran all 120 tasks. A run counted as a success if the robot stopped within one meter of its target.</p>
+      <figure class="experiment">
+        <div class="chart-top">
+          <strong data-zh="真机导航成功率">Real-world success rate</strong>
+          <label><span data-zh="场景">Setting</span>
+            <select id="setting">
+              <option data-zh="全部任务">All tasks</option>
+              <option data-zh="办公室 · 简单">Office · Simple</option>
+              <option data-zh="办公室 · 复杂">Office · Complex</option>
+              <option data-zh="走廊 · 简单">Corridor · Simple</option>
+              <option data-zh="走廊 · 复杂">Corridor · Complex</option>
+              <option data-zh="休息室 · 简单">Break room · Simple</option>
+              <option data-zh="休息室 · 复杂">Break room · Complex</option>
+            </select>
+          </label>
+        </div>
+        <div id="rates" aria-live="polite">
+          <div><strong>FocusNav</strong><i style="--rate:52.5%"></i><b>52.5%</b></div>
+          <div><span>Dynam3D</span><i style="--rate:32.5%"></i><b>32.5%</b></div>
+          <div><span>monoVLN</span><i style="--rate:31.7%"></i><b>31.7%</b></div>
+        </div>
+        <figcaption><span id="trials" data-zh="FocusNav 成功完成了 120 次任务中的 63 次。">FocusNav succeeded in 63 of 120 trials.</span><a href="files/focusnav.pdf#page=9" data-zh="表 2">Table 2</a></figcaption>
+      </figure>
+      <p data-zh="最值得留意的是休息室。简单任务成功了 13 次，复杂任务只有 9 次。每组只有 20 次，成败一次就会改变 5 个百分点。看这些差距时，要把样本量也算进去。">The break room is worth a closer look. FocusNav completed 13 simple tasks but only nine complex ones. With 20 trials per group, one outcome moves the rate by five percentage points. Keep that sample size in mind when comparing settings.</p>
+      <p data-zh="实际跑起来还有两个麻烦。反光表面会让深度相机丢掉一部分距离信息，轮足机器人每次转向也会有偏差。路线一长，这些小误差会慢慢改变机器人对自己位置的判断。">Two difficulties persist on the robot. Reflections can leave holes in depth measurements, and each turn can drift slightly from its intended angle. Over a long route these small errors accumulate in the robot’s position estimate.</p>
+      <h2 data-zh="推理需要多久，走一步又需要多久？">How fast is a decision, and how long is a step?</h2>
+      <p data-zh="在 RTX 4090 上测得的 20.52 毫秒，是模型做一次推理的平均时间。真机上用的是 Jetson Orin NX。相机要采集画面，机器人要转身、迈步，再稳住身体。一次完整控制通常需要 0.5 到 1.2 秒，具体取决于动作。">The 20.52 ms reported on an RTX 4090 measures average inference time. On the robot, a Jetson Orin NX runs the policy. The camera has to capture the scene, and the robot has to move and stabilize. A full control step typically takes 0.5 to 1.2 seconds, depending on the action.</p>
+      <h2 id="figures" data-zh="论文图集">Figures from the paper</h2>
+      <div class="figure-index">
+        <figure>
+          <a href="assets/focusnav.jpg" class="paper-image" target="_blank" rel="noopener">
+            <img width="2000" height="1226" loading="lazy" src="assets/focusnav.jpg" alt="Planning and direct action prediction" data-zh-alt="分层规划与直接动作预测">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 1 · 分层规划与直接动作预测">Fig. 1 · Planning and direct action prediction</span><a href="files/focusnav.pdf#page=2" data-zh="第 2 页">p. 2</a></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/research/architecture.png" class="paper-image" target="_blank" rel="noopener">
+            <img width="1800" height="925" loading="lazy" src="assets/research/architecture.png" alt="FocusNav architecture" data-zh-alt="FocusNav 模型结构">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 2 · FocusNav 模型结构">Fig. 2 · FocusNav architecture</span><a href="files/focusnav.pdf#page=4" data-zh="第 4 页">p. 4</a></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/research/attention.png" class="paper-image" target="_blank" rel="noopener">
+            <img width="1800" height="894" loading="lazy" src="assets/research/attention.png" alt="Attention in simulation" data-zh-alt="仿真中的注意力对比">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 3 · 仿真中的注意力对比">Fig. 3 · Attention in simulation</span><a href="files/focusnav.pdf#page=8" data-zh="第 8 页">p. 8</a></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/research/robot.png" class="paper-image" target="_blank" rel="noopener">
+            <img width="1800" height="867" loading="lazy" src="assets/research/robot.png" alt="Go2 observations and actions" data-zh-alt="Go2 真机导航与动作">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 4 · Go2 真机导航与动作">Fig. 4 · Go2 observations and actions</span><a href="files/focusnav.pdf#page=9" data-zh="第 9 页">p. 9</a></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/research/latency.png" class="paper-image" target="_blank" rel="noopener">
+            <img width="1800" height="802" loading="lazy" src="assets/research/latency.png" alt="Latency and success rate" data-zh-alt="单步延迟与成功率">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 5 · 单步延迟与成功率">Fig. 5 · Latency and success rate</span><a href="files/focusnav.pdf#page=16" data-zh="第 16 页">p. 16</a></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/research/examples.png" class="paper-image" target="_blank" rel="noopener">
+            <img width="1800" height="1290" loading="lazy" src="assets/research/examples.png" alt="Three real-world navigation runs" data-zh-alt="三种室内场景的实测轨迹">
+            <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption><span data-zh="图 6 · 三种室内场景的实测轨迹">Fig. 6 · Three real-world navigation runs</span><a href="files/focusnav.pdf#page=18" data-zh="第 18 页">p. 18</a></figcaption>
+        </figure>
+      </div>
+      <div class="references">
+        <strong data-zh="延伸阅读">Further reading</strong>
+        <a href="files/focusnav.pdf#page=10" data-zh="消融实验 · 表 3">Ablations · Table 3</a>
+        <a href="files/focusnav.pdf#page=17" data-zh="真机部署 · 附录 A.4">Deployment · Appendix A.4</a>
+        <a href="files/focusnav.pdf" data-zh="论文 PDF">Paper PDF</a>
+        <a href="files/focusnav-poster.pdf" type="application/pdf" data-zh="海报 PDF">Poster PDF</a>
+        <a href="files/focusnav-poster.jpg" data-zh="海报预览">Poster preview</a>
+      </div>
+      <div class="related">
+        <a href="index.html#focusnav" data-zh="查看项目资料">Project resources</a>
+        <a href="dash-vln.html"><span data-zh="下一篇 · 只能回看 7 帧">Next · Seven frames</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>© Caifeng Liu</span>
+    <a href="#top"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

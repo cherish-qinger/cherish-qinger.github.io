@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which seven frames would you keep? | Caifeng Liu</title>
+  <meta name="description" content="An interactive example of visual history selection in vision-and-language navigation.">
+  <meta property="og:title" content="Which seven frames would you keep? · Caifeng Liu">
+  <meta property="og:description" content="An interactive example of visual history selection in vision-and-language navigation.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=notes">
+  <link rel="stylesheet" href="notes.css?v=1">
+  <script src="main.js?v=notes" defer></script>
+
+  <script src="notes.js?v=1" defer></script>
+</head>
+<body id="top" class="post">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20l6-6m4-4 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Caifeng Liu</a>
+      <nav aria-label="Main">
+        <a href="index.html#about" data-zh="首页">Home</a>
+        <a href="index.html#notes" data-zh="研究笔记" data-compact="笔记" aria-current="page">Notes</a>
+        <a href="index.html#research" data-zh="论文与项目" data-compact="科研">Research</a>
+        <a href="index.html#education" data-zh="教育经历" data-compact="教育">Education</a>
+        <a href="index.html#honors" data-zh="荣誉奖项" data-compact="荣誉">Honors</a>
+        <a href="life.html" data-zh="生活">Life</a>
+      </nav>
+      <div class="tools">
+        <button class="theme" type="button" hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        <a class="language" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans" hidden>
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="EN">中文</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="essay">
+      <div class="trail">
+        <a href="index.html#notes"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-zh="研究笔记">Research notes</span></a>
+        <span>DASH-VLN</span>
+      </div>
+      <h1 data-zh="只能回看 7 帧，该留下哪几帧？">Which seven frames would you keep?</h1>
+      <p class="lede" data-zh="“沿着走廊往前走，到了开着的门口就右转。”">“Walk down the hall and turn right at the open doorway.”</p>
+      <p data-zh="假如你在门口停了一会儿，回放录像时很容易找到这扇门。可如果镜头只扫到一瞬间呢？一段视频里出现次数最多的，可能是整面白墙。真正能帮你决定往哪走的，恰好是那一瞬间。">Pause at a doorway and it’s easy to spot in a replay. What if the camera catches it for just a moment? A blank wall might fill most of the recording. The glimpse that tells you where to turn might occupy a single frame.</p>
+      <figure>
+        <div class="route-strip">
+          <img src="assets/research/route-11.jpg" width="640" height="480" alt="">
+          <img src="assets/research/route-13.jpg" width="640" height="480" alt="">
+          <img src="assets/research/route-14.jpg" width="640" height="480" alt="">
+        </div>
+        <figcaption><span data-zh="从门口到书架的三个第一视角，取自 FocusNav 走廊实验，用来说明视野的变化。">Three views from a corridor run in FocusNav illustrate how the view changes along a route.</span><a href="files/focusnav.pdf#page=18" data-zh="图 6">Fig. 6</a></figcaption>
+      </figure>
+      <h2 data-zh="门口什么时候会被漏掉？">When does a doorway disappear?</h2>
+      <p data-zh="试着从 28 帧里留下 7 帧。每隔 4 帧取一次，如果从第 4 帧开始，就会留下第 4、8、12 帧，依此类推。拖动滑块，改变门口出现的时刻。两排蓝色标记都是被保留的画面，橙色描边标出门口。">Keep seven of 28 frames. Sampling every fourth frame gives you 4, 8, 12, and so on. Move the slider to change when the doorway appears. Blue marks the frames you keep, and the orange outline marks the doorway.</p>
+      <figure class="experiment sampling">
+        <label for="door"><strong data-zh="门口出现的时刻">Doorway position</strong><output for="door">11 / 28</output></label>
+        <input type="range" id="door" min="1" max="28" step="1" value="11">
+        <div class="track-name"><span data-zh="等间隔采样">Uniform sampling</span><strong id="hit"></strong></div>
+        <div class="film" id="uniform" aria-hidden="true"></div>
+        <div class="track-name"><span data-zh="保留门口的示例">One way to keep the doorway</span><strong data-zh="保留 7 帧">7 frames</strong></div>
+        <div class="film" id="chosen" aria-hidden="true"></div>
+        <p class="step-readout" id="analysis" aria-live="polite"></p>
+        <figcaption data-zh="原理示意。第二行用门口帧替换离它最近的采样帧，用来说明取舍。DASH-VLN 的实际选择由模型学习。">Illustration only. The second row swaps the nearest sampled frame for the doorway frame. Actual DASH-VLN selections come from a learned model.</figcaption>
+      </figure>
+      <h2 data-zh="怎样判断一帧有没有用？">What makes a frame useful?</h2>
+      <p data-zh="门在画面里出现过，和门能帮机器人做出决定，是两件事。如果指令换成“经过门口，走到书架尽头”，同一扇门就从转弯的信号变成了途中经过的地标。只看画面，很难判断该留下哪一帧。">A doorway can signal a turn or simply mark progress. Change the instruction to “pass the doorway and walk to the end of the bookshelf,” and the very same view plays a different role. A frame’s value depends on the instruction.</p>
+      <p data-zh="DASH-VLN 先让一个小型选择器结合指令给候选画面打分。训练的第一阶段学习从最多 128 帧候选中选出 7 帧。第二阶段对比几组不同的历史画面，观察导航模型在每一组输入下给出的动作，用它的决策反馈继续训练选择器。">DASH-VLN trains a small selector to score past views in the context of the instruction. Supervised pretraining teaches it to choose seven frames from up to 128 candidates. A second stage compares alternative sets of views using feedback from the navigation model’s action predictions.</p>
+      <figure>
+        <a href="assets/dash-overview.png" class="scheme"><img src="assets/dash-overview.png" width="1663" height="946" alt="Two training stages and the inference pipeline for DASH-VLN" data-zh-alt="DASH-VLN 的预训练、决策反馈优化与推理流程"></a>
+        <figcaption><span data-zh="选择器负责挑选画面，导航模型的参数保持不变。">Only the selector is trained. The navigation model stays frozen.</span><a href="assets/dash-overview.png" data-zh="查看原图">Full size</a></figcaption>
+      </figure>
+      <h2 data-zh="为什么选完还要重新排序？">Why put the frames back in order?</h2>
+      <p data-zh="“先过门，再经过书架”和“先过书架，再过门”，会让机器人看到相似的东西，却对应着不同的路线。选择器按分数决定留下哪些画面，再把它们按拍摄时间排好。导航模型最终读到的是 7 张历史画面和 1 张当前画面。">“Pass the door, then the shelf” and “pass the shelf, then the door” can produce similar views along different routes. The selector ranks the frames by score, then restores their chronological order. The navigation model sees seven past views plus the current one.</p>
+      <p data-zh="回到最初的问题，门口只出现了一帧也可能值得保留。研究的难点在于，机器人要在还没走完这条路时，就判断以后可能用得上什么。">That fleeting doorway can be worth keeping. The hard part is deciding what will be useful before the robot has finished the route.</p>
+      <div class="related">
+        <a href="index.html#dash-vln" data-zh="查看项目资料">Project resources</a>
+        <a href="focusnav.html"><span data-zh="另读 · 从书架到沙发">Read also · From bookshelf to sofa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>© Caifeng Liu</span>
+    <a href="#top"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
